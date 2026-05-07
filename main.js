@@ -61,7 +61,7 @@ function appendData(dataOfRepos) {
         const visitBtn = document.createElement('button');
         visitBtn.textContent = 'visit';
         const zeroBtn = document.createElement('button');
-        zeroBtn.textContent = '0';
+        zeroBtn.textContent = `${dataOfRepos[i].stargazers_count}`;
         btnsField.appendChild(zeroBtn)
         btnsField.appendChild(visitBtn)
         repoField.appendChild(btnsField)
@@ -69,7 +69,7 @@ function appendData(dataOfRepos) {
         roposContainer.appendChild(repoField)
 
         visitBtn.addEventListener("click", () => {
-            window.open(dataOfRepos[i].html_url, "_balnk");
+            window.open(dataOfRepos[i].html_url, "_blank");
         })
     }
 }
@@ -79,10 +79,7 @@ function appendData(dataOfRepos) {
 
 //checkUser
 function checkUser(reposAccess) {
-    if (reposAccess.status == "404") {
-        console.log("not finde");
-        console.log(numOfReposField);
-
+    if (reposAccess.message == "Not Found") {
         numOfReposField.textContent = "Undefinded"
     } else {
         numOfReposField.textContent = `${reposAccess.length} repo`;
